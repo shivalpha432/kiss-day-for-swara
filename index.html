@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Kiss Day Swara!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ff8fa3;
+            --bg-color: #fff0f3;
+            --text-color: #590d22;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .heart-bg span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 77, 109, 0.2);
+            animation: move 25s linear infinite;
+            bottom: -150px;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        @keyframes move {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Header */
+        header {
+            margin-top: 30px;
+            margin-bottom: 40px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            margin-top: 10px;
+            color: #800f2f;
+        }
+
+        /* Kiss Grid */
+        .kiss-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            padding-bottom: 50px;
+        }
+
+        .kiss-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .kiss-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 77, 109, 0.3);
+            border-color: var(--secondary-color);
+        }
+
+        .kiss-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .kiss-title {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .tap-hint {
+            font-size: 0.7rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            transform: scale(0.7);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 4px solid var(--secondary-color);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal h2 {
+            color: var(--primary-color);
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-meaning {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .task-box {
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px dashed var(--primary-color);
+        }
+
+        .task-label {
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .task-content {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .close-btn:hover {
+            background: #c9184a;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.8rem; }
+            .kiss-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animation -->
+    <div class="heart-bg" id="heartBg"></div>
+
+    <div class="container">
+        <header>
+            <h1>Happy Kiss Day, Swara! 💋</h1>
+            <p class="subtitle">Every kiss has a meaning, and every meaning is a promise to you.</p>
+            <p style="margin-top:10px; font-size: 0.9rem;">Tap a card to reveal your special task!</p>
+        </header>
+
+        <div class="kiss-grid">
+            <!-- Forehead Kiss -->
+            <div class="kiss-card" onclick="openModal('forehead')">
+                <span class="kiss-icon">🥺</span>
+                <div class="kiss-title">Forehead Kiss</div>
+                <div class="tap-hint">Tap to open</div>
+            </div>
+
+            <!-- Hand Kiss -->
+            <div class="kiss-card" onclick="openModal('hand')">
+                <span class="kiss-icon">🤝</span>
+                <div class="kiss-title">Hand Kiss</div>
+                <div class="tap-hint">Tap to open</div>
+            </div>
+
+            <!-- Cheek Kiss -->
+            <div class="kiss-card" onclick="openModal('cheek')">
+                <span class="kiss-icon">😊</span>
+                <div class="kiss-title">Cheek Kiss</div>
+                <div class="tap-hint">Tap to open</div>
+            </div>
+
+            <!-- Eyelid Kiss -->
+            <div class="kiss-card" onclick="openModal('eyelid')">
+                <span class="kiss-icon">😌</span>
+                <div class="kiss-title">Eyelid Kiss</div>
+                <div class="tap-hint">Tap to open</div>
+            </div>
+
+            <!-- Neck Kiss -->
+            <div class="kiss-card" onclick="openModal('neck')">
+                <span class="kiss-icon">🔥</span>
+                <div class="kiss-title">Neck Kiss</div>
+                <div class="tap-hint">Tap to open</div>
+            </div>
+
+            <!-- Lip Kiss -->
+            <div class="kiss-card" onclick="openModal('lip')">
+                <span class="kiss-icon">💋</span>
+                <div class="kiss-title">Lip Kiss</div>
+                <div class="tap-hint">Tap to open</div>
+            </div>
+        </div>
+
+        <footer>
+            Made with ❤️ for Swara
+        </footer>
+    </div>
+
+    <!-- Modal Popup -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal">
+            <h2 id="modalTitle">Kiss Type</h2>
+            <p class="modal-meaning" id="modalMeaning">The meaning goes here.</p>
+            <div class="task-box">
+                <span class="task-label">Swara's Task:</span>
+                <p class="task-content" id="modalTask">The task goes here.</p>
+            </div>
+            <button class="close-btn" onclick="closeModalBtn()">I Promise / I Accept</button>
+        </div>
+    </div>
+
+    <script>
+        // Data for the kisses
+        const kissData = {
+            forehead: {
+                title: "Forehead Kiss",
+                meaning: "A sign of respect, protection, and emotional care. It says 'I've got you'.",
+                task: "Close your eyes, take a deep breath, and let me promise to always protect your heart."
+            },
+            hand: {
+                title: "Hand Kiss",
+                meaning: "A gesture of chivalry, admiration, and deep respect for you.",
+                task: "Give me your hand. Allow me to hold it and walk through every phase of life with you."
+            },
+            cheek: {
+                title: "Cheek Kiss",
+                meaning: "A sign of friendship, support, and affection. I am your best friend first.",
+                task: "Give me your biggest, brightest smile, because seeing you happy makes my day complete."
+            },
+            eyelid: {
+                title: "Eyelid Kiss",
+                meaning: "Also known as an Angel Kiss. It represents pure, spiritual love and peace.",
+                task: "Close your eyes and make a wish for 'Us'. I'll do my best to make it come true."
+            },
+            neck: {
+                title: "Neck Kiss",
+                meaning: "A sign of passion, want, and romantic tension. The spark is alive.",
+                task: "Wear that perfume I love so much, and let's spend some romantic time together."
+            },
+            lip: {
+                title: "Lip Kiss",
+                meaning: "The ultimate seal of love, commitment, and passion. I am yours.",
+                task: "Send me a voice note right now saying 'I Love You' in the sweetest voice possible."
+            }
+        };
+
+        // Modal Logic
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMeaning = document.getElementById('modalMeaning');
+        const modalTask = document.getElementById('modalTask');
+
+        function openModal(type) {
+            const data = kissData[type];
+            modalTitle.innerText = data.title;
+            modalMeaning.innerText = data.meaning;
+            modalTask.innerText = data.task;
+            modalOverlay.classList.add('active');
+        }
+
+        function closeModal(event) {
+            if (event.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+            }
+        }
+
+        function closeModalBtn() {
+            modalOverlay.classList.remove('active');
+        }
+
+        // Generate Floating Hearts
+        function createHearts() {
+            const container = document.getElementById('heartBg');
+            const heartCount = 15;
+            for (let i = 0; i < heartCount; i++) {
+                const span = document.createElement('span');
+                span.style.left = Math.random() * 100 + '%';
+                span.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                span.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(span);
+            }
+        }
+
+        createHearts();
+    </script>
+</body>
+</html>
